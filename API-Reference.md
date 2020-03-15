@@ -1,6 +1,9 @@
 ## Functions
 
 <dl>
+<dt><a href="#listen">listen(cb)</a></dt>
+<dd><p>Set up a function that will be called whenever the user state is changed.</p>
+</dd>
 <dt><a href="#signOut">signOut()</a></dt>
 <dd><p>Sign out the currently signed in user.
 Removes all data stored in the localStorage that&#39;s associated with the user.</p>
@@ -23,12 +26,8 @@ Fails silently if no redirect was detected.</p>
 <dd><p>Signs up with email and password or anonymously when no arguments are passed.
 Automatically signs the user in on completion.</p>
 </dd>
-<dt><a href="#signInWithPassword">signInWithPassword(email, password)</a></dt>
+<dt><a href="#signIn">signIn(email, password)</a></dt>
 <dd><p>Signs in a user with email and password.</p>
-</dd>
-<dt><a href="#signInWithEmailLink">signInWithEmailLink(oobCode, email)</a></dt>
-<dd><p>Signs in or signs up a user with a out-of-band code from an email link.
-If a user does not exist with the given email address, a user record will be created.</p>
 </dd>
 <dt><a href="#sendOobCode">sendOobCode(requestType, [email])</a> ⇒ <code>Promise</code></dt>
 <dd><p>Sends an out-of-band confirmation code for an account.
@@ -42,7 +41,7 @@ Can also be used to very oobCode by not passing a password.</p>
 <dt><a href="#fetchProvidersForEmail">fetchProvidersForEmail(email)</a> ⇒ <code><a href="#ProvidersForEmailResponse">ProvidersForEmailResponse</a></code></dt>
 <dd><p>Returns info about all providers associated with a specified email.</p>
 </dd>
-<dt><a href="#fetchProfile">fetchProfile([tokenManager])</a> ⇒ <code>Object</code></dt>
+<dt><a href="#fetchProfile">fetchProfile([tokenManager])</a></dt>
 <dd><p>Gets the user data from the server, and updates the local caches.</p>
 </dd>
 <dt><a href="#updateProfile">updateProfile(newData)</a></dt>
@@ -66,6 +65,17 @@ Can also be used to very oobCode by not passing a password.</p>
 <dd><p>Setting object for the &quot;startOauthFlow&quot; method.</p>
 </dd>
 </dl>
+
+<a name="listen"></a>
+
+## listen(cb)
+Set up a function that will be called whenever the user state is changed.
+
+**Kind**: global function
+
+| Param | Type | Description |
+| --- | --- | --- |
+| cb | <code>function</code> | The function to call when the event is triggered. |
 
 <a name="signOut"></a>
 
@@ -129,9 +139,9 @@ Automatically signs the user in on completion.
 | [email] | <code>string</code> | The email for the user to create. |
 | [password] | <code>string</code> | The password for the user to create. |
 
-<a name="signInWithPassword"></a>
+<a name="signIn"></a>
 
-## signInWithPassword(email, password)
+## signIn(email, password)
 Signs in a user with email and password.
 
 **Kind**: global function
@@ -140,19 +150,6 @@ Signs in a user with email and password.
 | --- | --- |
 | email | <code>string</code> |
 | password | <code>string</code> |
-
-<a name="signInWithEmailLink"></a>
-
-## signInWithEmailLink(oobCode, email)
-Signs in or signs up a user with a out-of-band code from an email link.
-If a user does not exist with the given email address, a user record will be created.
-
-**Kind**: global function
-
-| Param | Type | Description |
-| --- | --- | --- |
-| oobCode | <code>string</code> | The out-of-band code from the email link. |
-| email | <code>string</code> | The email address the sign-in link was sent to. |
 
 <a name="sendOobCode"></a>
 
@@ -194,7 +191,7 @@ Returns info about all providers associated with a specified email.
 
 <a name="fetchProfile"></a>
 
-## fetchProfile([tokenManager]) ⇒ <code>Object</code>
+## fetchProfile([tokenManager])
 Gets the user data from the server, and updates the local caches.
 
 **Kind**: global function
